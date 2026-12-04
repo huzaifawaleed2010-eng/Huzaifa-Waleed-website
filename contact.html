@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="حذيفة وليد — رحلة في اللغة الصينية والثقافة الصينية والتكنولوجيا.">
+  <title>حذيفة وليد | الصين واللغة الصينية</title>
+  <link rel="icon" type="image/png" href="Screenshot_4-12-2026_113249_web.telegram.org.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+  <header class="header">
+    <a class="logo" href="index.html">حذيفة <span>中</span></a>
+    <nav class="navbar" id="navbar">
+      <a href="index.html">الرئيسية</a>
+      <a href="know-me.html">من أنا</a>
+      <a href="content.html">محتواي</a>
+      <a href="discover-china.html">اكتشف الصين</a>
+      <a href="contact.html" class="active">تواصل</a>
+    </nav>
+    <div >
+      <button class="change-language" aria-label="تغيير اللغة"><a href="english/contact-E.html"><i class="fa-solid fa-language"></i></a></button>
+    </div>
+    <div class="header-actions">
+      <button id="theme-toggle" aria-label="تغيير المظهر"><i class="fa-solid fa-moon"></i></button>
+      <button id="menu-btn" class="fa-solid fa-bars" aria-label="فتح القائمة"></button>
+    </div>
+  </header>
+
+  <main>
+        <section class="contact section" id="contact">
+      <div class="section-label">تواصل معي</div>
+      <h2 class="heading">تواصل معي <span>联系我</span></h2>
+      <p class="section-intro">هل لديك فكرة أو رسالة؟ يسعدني أن أقرأها.</p>
+      <form class="contact-form" id="contact-form">
+        <label for="name">الاسم</label><input id="name" name="name" type="text" placeholder="اسمك" required>
+        <label for="email">البريد الإلكتروني</label><input id="email" name="email" type="email"
+          placeholder="name@example.com" required>
+        <label for="message">رسالتك</label><textarea id="message" name="message" rows="5"
+          placeholder="اكتب رسالتك هنا..." required></textarea>
+        <button class="btn submit-btn" type="submit">إرسال الرسالة <i class="fa-solid fa-paper-plane"></i></button>
+      </form>
+    </section>
+
+    <section class="social-section" id="links">
+    <div class="section-label" style="text-align: center;">CHANNELS & NETWORKS</div>
+    <div class="heading">
+        <span>Channels</span> القنوات الرسمية
+    </div>
+    <p class="section-intro">تابعني على القنوات التالية لتصلك أحدث الفيديوهات والتحديثات بشكل مباشر.</p>
+
+    <div class="cards">
+        <!-- قناة يوتيوب -->
+        <a href="https://www.youtube.com/@huzaifawaleedzenhom" target="_blank" class="feature-card social-card">
+            <div class="card-icon">
+                <i class="fa-brands fa-youtube"></i>
+            </div>
+            <h3>YouTube</h3>
+            <p>شاهد أحدث الفيديوهات والشروحات والمحتوى المرئي الخاص بي.</p>
+            <div class="visit">
+                اشترك في القناة <i class="fa-solid fa-arrow-right"></i>
+            </div>
+        </a>
+
+        <!-- قناة تيليجرام -->
+        <a href="https://t.me/Huzaifa_Waleed123" target="_blank" class="feature-card social-card">
+            <div class="card-icon">
+                <i class="fa-brands fa-telegram"></i>
+            </div>
+            <h3>Telegram Channel</h3>
+            <p>تابع المنشورات اليومية والتحديثات السريعة في القناة العامة.</p>
+            <div class="visit">
+                انضم للقناة <i class="fa-solid fa-arrow-right"></i>
+            </div>
+        </a>
+
+        <!-- قناة واتساب -->
+        <a href="https://whatsapp.com/channel/0029VbD3wSUL7UVNQMjIBt16" target="_blank" class="feature-card social-card">
+            <div class="card-icon">
+                <i class="fa-brands fa-whatsapp"></i>
+            </div>
+            <h3>WhatsApp Channel</h3>
+            <p>تابع المستجدات والإعلانات أولاً بأول عبر قناة الواتساب.</p>
+            <div class="visit">
+                متابعة القناة <i class="fa-solid fa-arrow-right"></i>
+            </div>
+        </a>
+    </div>
+</section>
+  </main>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box"><i class="fa-solid fa-circle-info modal-icon"></i><h3 id="modal-title">تنبيه</h3><p id="modal-message">رسالتك.</p><button class="btn" id="modal-close">حسنًا</button></div>
+  </div>
+
+  <footer class="footer"><span>© 2026 Huzaifa Waleed</span><span class="footer-chinese">学习中文 · 探索中国</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>

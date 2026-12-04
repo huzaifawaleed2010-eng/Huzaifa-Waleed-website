@@ -1,0 +1,1434 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    scroll-behavior: smooth
+}
+
+:root {
+    --bg: #0c0b0b;
+    --panel: #171414;
+    --panel2: #211b1b;
+    --text: #f8f4ee;
+    --muted: #b9aaa4;
+    --red: #c92727;
+    --red2: #ed4540;
+    --gold: #d7b56d;
+    --border: rgba(255, 255, 255, .09)
+}
+
+.light-mode {
+    --bg: #f7f3ee;
+    --panel: #fff;
+    --panel2: #eee7df;
+    --text: #211b1b;
+    --muted: #625a55;
+    --red: #bd2525;
+    --red2: #d43c35;
+    --gold: #9d752e;
+    --border: rgba(0, 0, 0, .1)
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background .25s, color .25s;
+    overflow-x: hidden
+}
+
+button,
+input,
+textarea {
+    font: inherit
+}
+
+button {
+    cursor: pointer
+}
+
+.header {
+    position: fixed;
+    inset: 0 0 auto;
+    width: 100%;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 7%;
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border)
+}
+
+.logo {
+    font-family: Poppins, sans-serif;
+    font-weight: 700;
+    font-size: 24px;
+    color: var(--text);
+    direction: ltr
+}
+
+.logo span {
+    color: var(--red);
+    font-family: 'Noto Sans SC', sans-serif
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 22px
+}
+
+.navbar a {
+    font-size: 14px;
+    color: var(--text);
+    transition: .2s
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: var(--red2)
+}
+
+.header-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center
+}
+
+.header-actions button {
+    color: var(--text);
+    background: none;
+    font-size: 19px
+}
+
+#menu-btn {
+    display: none
+}
+
+section {
+    padding: 110px 8% 80px;
+    min-height: auto
+}
+
+.home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding-top: 140px;
+    position: relative
+}
+
+.home-content {
+    max-width: 680px
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--gold);
+    font-size: 14px;
+    margin-bottom: 20px
+}
+
+.red-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--red);
+    border-radius: 50%
+}
+
+.chinese-title {
+    font-family: 'Noto Sans SC', sans-serif;
+    color: var(--gold);
+    font-size: 28px;
+    margin-bottom: 5px
+}
+
+.home h1 {
+    font-size: clamp(42px, 6vw, 75px);
+    font-weight: 800;
+    line-height: 1.2
+}
+
+.home h2 {
+    font-size: clamp(24px, 3vw, 38px);
+    margin: 10px 0
+}
+
+.home h2 span,
+.heading span {
+    color: var(--red2)
+}
+
+.intro {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 2;
+    margin: 20px 0 30px;
+    max-width: 620px
+}
+
+.home-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 24px;
+    background: var(--red);
+    color: white;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: .25s;
+    border: 1px solid var(--red)
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    background: var(--red2)
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--text);
+    border-color: var(--border)
+}
+
+.btn-outline:hover {
+    background: var(--panel)
+}
+
+.hero-links {
+    display: flex;
+    gap: 13px;
+    margin-top: 28px
+}
+
+.hero-links a {
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--text);
+    transition: .25s
+}
+
+.hero-links a:hover {
+    color: white;
+    background: var(--red);
+    border-color: var(--red)
+}
+
+.hero-art {
+    width: min(38vw, 420px);
+    height: min(38vw, 420px);
+    min-width: 280px;
+    position: relative;
+    border: 1px solid rgba(215, 181, 109, .3);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at 40% 40%, rgba(201, 39, 39, .18), transparent 65%);
+    overflow: hidden
+}
+
+.art-circle {
+    position: absolute;
+    border: 1px solid rgba(215, 181, 109, .35);
+    border-radius: 50%
+}
+
+.circle-one {
+    inset: 12%
+}
+
+.circle-two {
+    inset: 23%;
+    border-style: dashed
+}
+
+.seal {
+    position: absolute;
+    top: 16%;
+    right: 15%;
+    background: var(--red);
+    color: #fff;
+    padding: 12px 18px;
+    font-family: 'Noto Sans SC';
+    font-size: 26px;
+    box-shadow: 0 10px 30px #0003
+}
+
+.art-kanji {
+    font-family: 'Noto Sans SC';
+    font-size: clamp(80px, 14vw, 150px);
+    color: var(--gold);
+    opacity: .9;
+    z-index: 1
+}
+
+.art-caption {
+    position: absolute;
+    bottom: 12%;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px
+}
+
+.art-caption span:first-child {
+    font-family: 'Noto Sans SC';
+    font-size: 18px;
+    color: var(--red2)
+}
+
+.scroll-note {
+    position: absolute;
+    bottom: 25px;
+    right: 8%;
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    gap: 10px;
+    align-items: center
+}
+
+.scroll-note span {
+    height: 30px;
+    width: 1px;
+    background: var(--red)
+}
+
+.section-label {
+    font-size: 12px;
+    color: var(--gold);
+    letter-spacing: 1.5px;
+    margin-bottom: 12px
+}
+
+.heading {
+    text-align: center;
+    font-size: clamp(30px, 4vw, 45px);
+    margin: 0 0 40px
+}
+
+.heading span {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: .7em;
+    margin-right: 8px
+}
+
+.about-panel,
+.china-panel {
+    max-width: 950px;
+    margin: auto;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    gap: 35px
+}
+
+.about-mark {
+    font-family: 'Noto Sans SC';
+    font-size: 95px;
+    color: var(--red);
+    min-width: 130px;
+    text-align: center
+}
+
+.about-content h3,
+.china-text h3 {
+    font-size: 25px;
+    margin-bottom: 15px
+}
+
+.about-panel p,
+.china-panel p {
+    line-height: 2;
+    color: var(--muted);
+    font-size: 16px
+}
+
+.quote {
+    margin-top: 18px;
+    color: var(--text) !important
+}
+
+.quote span {
+    font-family: 'Noto Sans SC';
+    color: var(--red);
+    font-size: 22px
+}
+
+.section-intro {
+    text-align: center;
+    color: var(--muted);
+    margin: -20px auto 35px;
+    line-height: 1.9
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px
+}
+
+.feature-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 28px;
+    border-radius: 15px;
+    transition: .25s;
+    display: flex;
+    flex-direction: column;
+    min-height: 230px
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--red);
+    box-shadow: 0 12px 32px rgba(201, 39, 39, .08)
+}
+
+.card-icon {
+    font-size: 27px;
+    color: var(--red2);
+    margin-bottom: 18px
+}
+
+.feature-card h3 {
+    font-size: 20px;
+    margin-bottom: 10px
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9
+}
+
+.card-chinese {
+    font-family: 'Noto Sans SC';
+    color: var(--gold);
+    font-size: 18px;
+    margin-top: auto;
+    padding-top: 20px
+}
+
+.china-panel {
+    background: linear-gradient(120deg, var(--panel), var(--panel2))
+}
+
+.china-symbol {
+    font-family: 'Noto Sans SC';
+    font-size: clamp(65px, 10vw, 115px);
+    color: var(--red);
+    min-width: 180px;
+    text-align: center
+}
+
+.topic-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px
+}
+
+.topic-tags span {
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: 6px 14px;
+    color: var(--gold);
+    font-size: 13px
+}
+
+.skills {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 850px;
+    margin: auto
+}
+
+.skill {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center
+}
+
+.skill i {
+    font-size: 35px;
+    color: var(--gold)
+}
+
+.skill span {
+    font-weight: 600
+}
+
+.social-card {
+    color: var(--text)
+}
+
+.social-card .visit {
+    margin-top: auto;
+    padding-top: 20px;
+    color: var(--red2);
+    font-weight: 700;
+    font-size: 14px
+}
+
+.small-note {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 18px
+}
+
+.contact-form {
+    max-width: 650px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px
+}
+
+.contact-form label {
+    font-size: 14px
+}
+
+.contact-form input,
+.contact-form textarea {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 14px;
+    border-radius: 8px;
+    resize: vertical
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--red)
+}
+
+.submit-btn {
+    margin-top: 10px
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(0, 0, 0, .65);
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: .2s
+}
+
+.modal.active {
+    opacity: 1;
+    pointer-events: auto
+}
+
+.modal-box {
+    background: var(--panel);
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    text-align: center;
+    width: min(100%, 380px)
+}
+
+.modal-icon {
+    font-size: 42px;
+    color: var(--gold);
+    margin-bottom: 14px
+}
+
+.modal-box h3 {
+    margin-bottom: 10px
+}
+
+.modal-box p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 20px
+}
+
+.footer {
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    color: var(--muted);
+    font-size: 13px
+}
+
+.footer-chinese {
+    font-family: 'Noto Sans SC';
+    color: var(--gold)
+}
+
+@media(max-width:1050px) {
+    .navbar {
+        gap: 13px
+    }
+
+    .navbar a {
+        font-size: 13px
+    }
+
+    .header {
+        padding-inline: 5%
+    }
+
+    .home {
+        padding-inline: 6%
+    }
+}
+
+@media(max-width:850px) {
+    #menu-btn {
+        display: block
+    }
+
+    .navbar {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 100%;
+        background: var(--panel);
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px 6%;
+        border-bottom: 1px solid var(--border)
+    }
+
+    .navbar.active {
+        display: flex
+    }
+
+    .navbar a {
+        padding: 12px 4px;
+        margin: 0
+    }
+
+    .home {
+        flex-direction: column-reverse;
+        justify-content: center;
+        text-align: center
+    }
+
+    .home-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center
+    }
+
+    .hero-art {
+        width: 300px;
+        height: 300px
+    }
+
+    .home-buttons,
+    .hero-links {
+        justify-content: center
+    }
+
+    .scroll-note {
+        display: none
+    }
+
+    .cards {
+        grid-template-columns: 1fr 1fr
+    }
+
+    .about-panel,
+    .china-panel {
+        flex-direction: column;
+        text-align: center
+    }
+
+    .topic-tags {
+        justify-content: center
+    }
+}
+
+@media(max-width:580px) {
+    section {
+        padding: 100px 6% 65px
+    }
+
+    .home {
+        padding-top: 120px
+    }
+
+    .home h1 {
+        font-size: 42px
+    }
+
+    .home h2 {
+        font-size: 23px
+    }
+
+    .intro {
+        font-size: 15px
+    }
+
+    .hero-art {
+        width: 260px;
+        height: 260px;
+        min-width: unset
+    }
+
+    .cards,
+    .skills {
+        grid-template-columns: 1fr
+    }
+
+    .feature-card {
+        min-height: unset
+    }
+
+    .about-panel,
+    .china-panel {
+        padding: 25px
+    }
+
+    .about-mark {
+        font-size: 65px
+    }
+
+    .china-symbol {
+        min-width: unset
+    }
+
+    .heading {
+        margin-bottom: 30px
+    }
+
+    .footer {
+        justify-content: center;
+        text-align: center
+    }
+}
+
+/* تصميم زر تبديل المود */
+#theme-toggle {
+    background-color: transparent;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+/* تأثير عند مرور الماوس فوق الزر */
+#theme-toggle:hover {
+    transform: scale(1.1);
+    background-color: rgba(150, 150, 150, 0.1);
+}
+
+/* تأثير عند الضغط على الزر */
+#theme-toggle:active {
+    transform: scale(0.95);
+}
+
+.change-language {
+    background-color: transparent;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+/* تأثير عند مرور الماوس فوق الزر */
+.change-language:hover {
+    transform: scale(1.1);
+    background-color: rgba(150, 150, 150, 0.1);
+}
+
+/* تأثير عند الضغط على الزر */
+.change-language:active {
+    transform: scale(0.95);
+}
+
+.change-language a {
+    color: inherit;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+#menu-btn {
+    background-color: transparent;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+/* تأثير عند مرور الماوس فوق الزر */
+#menu-btn:hover {
+    transform: scale(1.1);
+    background-color: rgba(150, 150, 150, 0.1);
+}
+
+/* تأثير عند الضغط على الزر */
+#menu-btn:active {
+    transform: scale(0.95);
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    width: 100%;
+    max-width: 1050px;
+    margin: auto;
+}
+
+.video-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.video-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--red);
+    box-shadow: 0 12px 30px rgba(201, 39, 39, 0.12);
+}
+
+.video-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 9; /* اجعلها 9 / 16 لو حابب المربع يكون طولي زي الشورتس */
+    overflow: hidden;
+    background: var(--panel2);
+}
+
+.video-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.video-card:hover .video-thumb img {
+    transform: scale(1.06);
+}
+
+.video-info {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    flex: 1;
+    justify-content: space-between;
+}
+
+.video-info h3 {
+    font-size: 18px;
+    color: var(--text);
+}
+
+.video-info .btn {
+    width: 100%;
+    text-align: center;
+}
+
+/* تحسينات إضافية لبطاقات اللينكات */
+.social-card {
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.social-card .card-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 12px;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    transition: all 0.3s ease;
+}
+
+.social-card:hover .card-icon {
+    background: var(--red);
+    color: #fff;
+    border-color: var(--red);
+    transform: scale(1.08) rotate(-4deg);
+}
+
+.social-card .visit {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: gap 0.3s ease, color 0.3s ease;
+}
+
+.social-card:hover .visit {
+    gap: 14px;
+    color: var(--gold);
+}
+
+/* تصميم قائمة السلاسل التفاعلية */
+.series-list {
+    max-width: 900px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.series-row {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 30px;
+    transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.series-row:hover {
+    background: var(--panel2);
+    border-color: var(--red);
+    transform: translateX(8px); /* إزاحة خفيفة ناحية اليمين في وضع LTR */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.series-header {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.series-num {
+    font-family: 'Poppins', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--gold);
+    opacity: 0.7;
+    transition: 0.3s;
+}
+
+.series-row:hover .series-num {
+    color: var(--red2);
+    opacity: 1;
+}
+
+.series-title-group {
+    flex: 1;
+}
+
+.series-title-group h3 {
+    font-size: 21px;
+    color: var(--text);
+    margin-bottom: 6px;
+    transition: 0.3s;
+}
+
+.series-badge {
+    display: inline-block;
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--bg);
+    padding: 4px 12px;
+    border-radius: 50px;
+    border: 1px solid var(--border);
+}
+
+.series-arrow {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    transition: 0.3s;
+}
+
+.series-row:hover .series-arrow {
+    background: var(--red);
+    color: #fff;
+    border-color: var(--red);
+    transform: rotate(45deg);
+}
+
+/* الجزء المخفي اللي بيظهر بنعومة عند الوقوف بالماوس */
+.series-details {
+    max-height: 0;
+    opacity: 0;
+    margin-top: 0;
+    padding-left: 55px; /* محاذاة مع العنوان بعد الرقم */
+    transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.series-row:hover .series-details {
+    max-height: 200px;
+    opacity: 1;
+    margin-top: 18px;
+}
+
+.series-details p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 650px;
+}
+
+/* تظبيط الموبايل عشان التفاصيل تظهر بوضوح */
+@media (max-width: 650px) {
+    .series-row {
+        padding: 20px;
+    }
+    .series-details {
+        padding-left: 0;
+        max-height: none; /* على الموبايل تفضل مفتوحة أو تفتح بالضغط */
+        opacity: 1;
+        margin-top: 15px;
+    }
+    .series-arrow {
+        display: none;
+    }
+}
+
+/* تصميم نافذة الـ Lightbox */
+.custom-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+/* تفعيل ظهور النافذة */
+.custom-modal.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 35px 30px;
+    width: min(100%, 420px);
+    position: relative;
+    text-align: center;
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.custom-modal.active .modal-content {
+    transform: translateY(0);
+}
+
+/* زر الإغلاق */
+.close-modal {
+    position: absolute;
+    top: 15px;
+    left: 15px; /* أو right لو حاببها في اليمين */
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 24px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-modal:hover {
+    color: var(--red);
+}
+
+/* خيارات الأزرار جوه النافذة */
+.modal-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.modal-option-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 20px;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.25s ease;
+    text-decoration: none;
+}
+
+.modal-option-btn i {
+    font-size: 20px;
+}
+
+/* تأثيرات عند الوقوف بالماوس على الأزرار */
+.modal-option-btn.youtube-btn:hover {
+    background: #ff0000;
+    color: #fff;
+    border-color: #ff0000;
+}
+
+.modal-option-btn.telegram-btn:hover {
+    background: #24a1de;
+    color: #fff;
+    border-color: #24a1de;
+}
+
+.modal-option-btn.whatsapp-btn:hover {
+    background: #25d366;
+    color: #fff;
+    border-color: #25d366;
+}
+
+/* ==========================================
+   1. تصميم سيكشن القنوات (Social Channels)
+   ========================================== */
+.social-card {
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+}
+
+.social-card .card-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 12px;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    transition: all 0.3s ease;
+}
+
+.social-card:hover .card-icon {
+    background: var(--red);
+    color: #fff;
+    border-color: var(--red);
+    transform: scale(1.08) rotate(-4deg);
+}
+
+.social-card .visit {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: gap 0.3s ease, color 0.3s ease;
+}
+
+.social-card:hover .visit {
+    gap: 14px;
+    color: var(--gold);
+}
+
+
+/* ==========================================
+   2. تصميم سيكشن السلاسل التفاعلية (Series)
+   ========================================== */
+.series-list {
+    max-width: 900px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.series-row {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 30px;
+    transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.series-row:hover {
+    background: var(--panel2);
+    border-color: var(--red);
+    transform: translateX(-8px); /* إزاحة خفيفة في وضع RTL */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.series-header {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.series-num {
+    font-family: 'Poppins', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--gold);
+    opacity: 0.7;
+    transition: 0.3s;
+}
+
+.series-row:hover .series-num {
+    color: var(--red2);
+    opacity: 1;
+}
+
+.series-title-group {
+    flex: 1;
+}
+
+.series-title-group h3 {
+    font-size: 21px;
+    color: var(--text);
+    margin-bottom: 6px;
+    transition: 0.3s;
+}
+
+.series-badge {
+    display: inline-block;
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--bg);
+    padding: 4px 12px;
+    border-radius: 50px;
+    border: 1px solid var(--border);
+}
+
+.series-arrow {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+    transition: 0.3s;
+}
+
+.series-row:hover .series-arrow {
+    background: var(--red);
+    color: #fff;
+    border-color: var(--red);
+    transform: rotate(-45deg);
+}
+
+/* تفاصيل السلسلة المخفية التي تظهر عند الوقوف بالماوس */
+.series-details {
+    max-height: 0;
+    opacity: 0;
+    margin-top: 0;
+    padding-right: 55px; /* محاذاة مع العنوان بعد الرقم في وضع RTL */
+    transition: all 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.series-row:hover .series-details {
+    max-height: 200px;
+    opacity: 1;
+    margin-top: 18px;
+}
+
+.series-details p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 650px;
+}
+
+
+/* ==========================================
+   3. تصميم نافذة الـ Lightbox المنبثقة (Modal)
+   ========================================== */
+.custom-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.custom-modal.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 35px 30px;
+    width: min(100%, 420px);
+    position: relative;
+    text-align: center;
+    transform: translateY(20px);
+    transition: transform 0.3s ease;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.custom-modal.active .modal-content {
+    transform: translateY(0);
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    left: 15px; /* زر الإغلاق في الجهة اليسرى للغة العربية */
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 24px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.close-modal:hover {
+    color: var(--red);
+}
+
+.modal-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.modal-option-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 20px;
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    font-weight: 600;
+    font-size: 15px;
+    transition: all 0.25s ease;
+    text-decoration: none;
+}
+
+.modal-option-btn i {
+    font-size: 20px;
+}
+
+.modal-option-btn.youtube-btn:hover {
+    background: #ff0000;
+    color: #fff;
+    border-color: #ff0000;
+}
+
+.modal-option-btn.telegram-btn:hover {
+    background: #24a1de;
+    color: #fff;
+    border-color: #24a1de;
+}
+
+.modal-option-btn.whatsapp-btn:hover {
+    background: #25d366;
+    color: #fff;
+    border-color: #25d366;
+}
+
+
+/* ==========================================
+   4. التجاوب مع الهواتف الذكية (Responsive)
+   ========================================== */
+@media (max-width: 650px) {
+    .series-row {
+        padding: 20px;
+    }
+    .series-details {
+        padding-right: 0;
+        max-height: none;
+        opacity: 1;
+        margin-top: 15px;
+    }
+    .series-arrow {
+        display: none;
+    }
+}

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Huzaifa Waleed — A journey in the Chinese language, Chinese culture, and technology.">
+  <title>Huzaifa Waleed | Chinese Language</title>
+  <link rel="icon" type="image/png" href="../Screenshot_4-12-2026_113249_web.telegram.org.jpeg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+  <header class="header">
+    <a class="logo" href="index-E.html">Huzaifa <span>中</span></a>
+    <nav class="navbar" id="navbar">
+      <a href="index-E.html">Home</a>
+      <a href="know-me-E.html" class="active">About Me</a>
+      <a href="content-E.html">My Content</a>
+      <a href="discover-china-E.html">Discover China</a>
+      <a href="contact-E.html">Contact</a>
+    </nav>
+    <div >
+      <button class="change-language" aria-label="تغيير اللغة"><a href="../know-me.html"><i class="fa-solid fa-language"></i></a></button>
+    </div>
+    <div class="header-actions">
+      <button id="theme-toggle" aria-label="تغيير المظهر"><i class="fa-solid fa-moon"></i></button>
+      <button id="menu-btn" class="fa-solid fa-bars" aria-label="فتح القائمة"></button>
+    </div>
+  </header>
+
+  <main>
+       <section class="about section" id="about">
+      <h2 class="heading">Who Am I? <span>关于我</span></h2>
+      <div class="about-panel">
+        <div class="about-mark">中</div>
+        <div>
+          <h3>Learning, Discovering, and Sharing.</h3>
+          <p>I am Huzaifa Waleed, interested in the Chinese language and culture, as well as technology and programming. I created this space to document my journey,
+            and share what I learn in a simple and enjoyable way, hopefully helping others who are starting their own journey.</p>
+          <p class="quote">Every great journey begins with a single word — <span>你好</span></p>
+        </div>
+      </div>
+    </section>
+     <!-- قسم أهدافي ورؤيتي -->
+    <section class="vision-section" style="padding: 40px 5% 80px; max-width: 1100px; margin: 0 auto;">
+      <div class="section-label" style="text-align: center;">My Goals and Vision</div>
+      <div class="heading" style="text-align: center; margin-bottom: 15px;">
+         My Goals and Vision  
+      </div>
+      <p class="section-intro" style="margin-bottom: 40px; text-align: center;">What I strive to achieve and share through my journey in content and the Chinese language.</p>
+
+      <div class="cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
+        
+        <!-- الهدف الأول -->
+        <div class="feature-card" style="text-align: right;">
+          <div class="card-icon" style="width: 50px; height: 50px; border-radius: 12px; background: var(--panel2); border: 1px solid var(--border); display: grid; place-items: center; font-size: 22px; color: var(--red); margin-bottom: 15px;">
+            <i class="fa-solid fa-language"></i>
+          </div>
+          <h3> Simplifying the Chinese Language</h3>
+          <p>Breaking the barrier of fear from the difficulty of the Chinese language and presenting it in a simple and enjoyable way that suits the Arabic learner step by step.</p>
+        </div>
+
+        <!-- الهدف الثاني -->
+        <div class="feature-card" style="text-align: right;">
+          <div class="card-icon" style="width: 50px; height: 50px; border-radius: 12px; background: var(--panel2); border: 1px solid var(--border); display: grid; place-items: center; font-size: 22px; color: var(--gold); margin-bottom: 15px;">
+            <i class="fa-solid fa-bridge"></i>
+          </div>
+          <h3>Building a Cultural Bridge</h3>
+          <p>Transmitting a realistic and objective image of Chinese culture and its traditions, and highlighting aspects of technological and intellectual development within it.</p>
+        </div>
+
+        <!-- الهدف الثالث -->
+        <div class="feature-card" style="text-align: right;">
+          <div class="card-icon" style="width: 50px; height: 50px; border-radius: 12px; background: var(--panel2); border: 1px solid var(--border); display: grid; place-items: center; font-size: 22px; color: var(--red); margin-bottom: 15px;">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <h3>Building a Learning Community</h3>
+          <p>Creating an interactive community of people interested in different languages and cultures to share experiences and inspire continued learning.</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box"><i class="fa-solid fa-circle-info modal-icon"></i>
+      <h3 id="modal-title">Alert</h3>
+      <p id="modal-message">Your message.</p><button class="btn" id="modal-close">OK</button>
+    </div>
+  </div>
+
+  <footer class="footer"><span>© 2026 Huzaifa Waleed</span><span class="footer-chinese">学习中文 · 探索中国</span></footer>
+  <script src="../script.js"></script>
+</body>
+
+</html>
